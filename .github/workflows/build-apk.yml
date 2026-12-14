@@ -31,6 +31,16 @@ jobs:
 
       - name: Align and Sign Release APK
         run: |
+          if [ ! -d "$ANDROID_HOME/build-tools" ] || [ -z "$(ls -A $ANDROID_HOME/build-tools 2>/dev/null)" ]; then
+            yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" > /dev/null
+          fi
           keytool -genkeypair -v -keystore release.keystore -alias rafiq -keyalg RSA -keysize 2048 -validity 10000 -storepass rafiq2026dz -keypass rafiq2026dz -dname "CN=Rafiq Al-Talib DZ, O=Education, C=DZ"
-          BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 -mindepth 1 \vert{} sort -V \vert{} tail -n 1)$BUILD_TOOLS/zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:rafiq2026dz --key
+          BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+          $BUILD_TOOLS/zipalign -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
+          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:rafiq2026dz --key-pass pass:rafiq2026dz --out Rafiq-AlTalib-DZ-v2.0.apk app-aligned.apk
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rafiq-AlTalib-DZ-APK
+          path: Rafiq-AlTalib-DZ-v2.0.apk
