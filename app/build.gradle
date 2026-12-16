@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'dz.rafiq.altalib'
+    namespace 'com.rafiqaltalib.dz'
     compileSdk 34
 
     defaultConfig {
-        applicationId "dz.rafiq.altalib"
+        applicationId "com.rafiqaltalib.dz"
         minSdk 24
         targetSdk 34
         versionCode 2
